@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5BAE83"/>
+      <stop offset="100%" stop-color="#39825E"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F6F4EE"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded app tile background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle decorative ring -->
+  <circle cx="420" cy="96" r="110" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="96" cy="432" r="96" fill="#FFFFFF" fill-opacity="0.06"/>
+
+  <!-- Ledger wallet card -->
+  <rect x="96" y="132" width="320" height="256" rx="44" fill="url(#card)"/>
+  <!-- Top ledger clasp accent -->
+  <rect x="132" y="108" width="160" height="36" rx="18" fill="#E9F4EE"/>
+
+  <!-- Dollar coin badge -->
+  <circle cx="196" cy="260" r="56" fill="#E9F4EE"/>
+  <circle cx="196" cy="260" r="42" fill="#4E9F76"/>
+  <text x="196" y="278" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="54" font-weight="800" fill="#FFFFFF">$</text>
+
+  <!-- Ledger summary bars -->
+  <rect x="276" y="220" width="104" height="22" rx="11" fill="#4E9F76" fill-opacity="0.88"/>
+  <rect x="276" y="256" width="76" height="22" rx="11" fill="#E06C62" fill-opacity="0.9"/>
+  <rect x="276" y="292" width="90" height="16" rx="8" fill="#D5D2C8"/>
+</svg>

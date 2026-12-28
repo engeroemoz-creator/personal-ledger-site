@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>日常記帳｜個人理財帳本</title>
+    <meta name="description" content="純個人使用、離線優先、支援雲端同步的繁體中文記帳 PWA 應用" />
+    <meta name="theme-color" content="#E6F4EC" />
+
+    <!-- PWA & iOS Safari Meta Tags -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="日常記帳" />
+    <script type="module" crossorigin src="./assets/index-DJx0DFWN.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/icons-BJjReMwx.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-2UT4YbgU.js">
+    <link rel="modulepreload" crossorigin href="./assets/supabase-gggzLGR4.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-OWevSUWc.css">
+  </head>
+  <body class="bg-[#F7F6F2] text-[#1F2937] antialiased selection:bg-[#4E9F76]/20">
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
