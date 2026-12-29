@@ -1,4 +1,5 @@
-const CACHE_NAME = 'personal-ledger-cache-v1';
+const PREFIX = 'personal-ledger-cache-' + self.registration.scope + '-';
+const CACHE_NAME = PREFIX + 'v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,9 +13,13 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(async (cache) => {
+        await cache.addAll(CORE_ASSETS.map(path => new Request(path, { cache: 'reload' })));
+        const html = await (await cache.match('./index.html')).text();
+        const bundles = Array.from(html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g), m => m[1]);
+        await cache.addAll(bundles);
+      })
       .then(() => self.skipWaiting())
-      .catch(() => {})
   );
 });
 
@@ -25,7 +30,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            .filter((key) => key === 'personal-ledger-cache-v1' || (key.startsWith(PREFIX) && key !== CACHE_NAME))
             .map((key) => caches.delete(key))
         )
       )
@@ -50,14 +55,14 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.open(CACHE_NAME).then(cache => cache.match('./index.html')))
     );
     return;
   }
 
   // Static assets: stale-while-revalidate
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.open(CACHE_NAME).then(cache => cache.match(req)).then((cached) => {
       const networkFetch = fetch(req)
         .then((res) => {
           if (res && res.status === 200 && res.type === 'basic') {
