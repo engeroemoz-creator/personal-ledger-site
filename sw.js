@@ -1,20 +1,20 @@
 const PREFIX = 'personal-ledger-cache-' + self.registration.scope + '-';
-const BUILD_VERSION = "v1.1.0-5c0fc7e7";
+const BUILD_VERSION = "v1.2.0-85ca15ac";
 const CACHE_NAME = PREFIX + BUILD_VERSION;
 const PRECACHE_ASSETS = [
   "./",
-  "./assets/icons-ClFgqaYb.js",
+  "./assets/icons-C9zhsqSr.js",
   "./assets/img_chara_01-DejcLXc2.png",
   "./assets/img_chara_02-CCFqVW9v.png",
   "./assets/img_chara_03-DQ4jRNuC.png",
-  "./assets/index-B405LT4I.css",
-  "./assets/index-BUFikav0.js",
+  "./assets/index-DGV5LApT.css",
+  "./assets/index-DOgKUCvF.js",
   "./assets/kitten-cuddle-Cx6B4yK1.png",
   "./assets/kitten-lucky-D2j5ULwy.png",
   "./assets/kitten-paws-BQkMaa0D.png",
   "./assets/kitten-poses-DlBOi2mp.png",
-  "./assets/react-iYhgMDSC.js",
-  "./assets/supabase-gggzLGR4.js",
+  "./assets/react-DgdY8GOo.js",
+  "./assets/supabase-l0sNRNKZ.js",
   "./assets/watercolor-BrMwmqCS.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -93,7 +93,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Only intercept same-origin requests within this app's scope (important on shared GitHub Pages origins)
+  // Never intercept or cache Google OAuth / Google Drive API or any cross-origin requests.
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(SCOPE_PATH)) return;
   // Never intercept the service worker script itself
